@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHENG Lang — Cloud SDE / MLOps Engineer</title>
+<meta name="description" content="CHENG Lang — Huawei Cloud SDE / MLOps engineer building large-scale recommender infrastructure for AppGallery, serving 100M+ DAU.">
+<meta name="author" content="CHENG Lang">
+<meta property="og:title" content="CHENG Lang — Cloud SDE / MLOps Engineer">
+<meta property="og:description" content="Large-scale recommender infrastructure, MLOps, and inference optimization for 100M+ daily users.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --bg-soft: #eef1f6;
+    --surface: #ffffff;
+    --surface-alt: #fbfcfe;
+    --ink: #121722;
+    --ink-soft: #3d4657;
+    --muted: #687386;
+    --line: #e3e7ef;
+    --line-strong: #d3dae6;
+    --accent: #2f5bea;
+    --accent-hover: #2249c9;
+    --accent-soft: #eaf0ff;
+    --accent-ink: #1d43bc;
+    --green: #0e8a5f;
+    --green-soft: #e6f6ef;
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .04);
+    --shadow-md: 0 12px 36px rgba(16, 24, 40, .07);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0b0f17;
+    --bg-soft: #121826;
+    --surface: #141b29;
+    --surface-alt: #181f2f;
+    --ink: #eef2f9;
+    --ink-soft: #c6d0e0;
+    --muted: #8c99ae;
+    --line: #253047;
+    --line-strong: #33415d;
+    --accent: #78a3ff;
+    --accent-hover: #9bbcff;
+    --accent-soft: #1b2947;
+    --accent-ink: #a8c5ff;
+    --green: #4fd1a5;
+    --green-soft: #14352c;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .2), 0 8px 24px rgba(0, 0, 0, .18);
+    --shadow-md: 0 18px 44px rgba(0, 0, 0, .32);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s ease, color .25s ease;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(720px 420px at 88% -8%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 70%),
+      radial-gradient(600px 360px at 0% 12%, color-mix(in srgb, var(--green) 6%, transparent), transparent 70%);
+    pointer-events: none; z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  ::selection { background: var(--accent-soft); color: var(--accent-ink); }
+  .skip-link {
+    position: absolute; left: 16px; top: -60px; z-index: 100;
+    padding: 10px 16px; border-radius: 8px;
+    background: var(--accent); color: #fff;
+    transition: top .2s;
+  }
+  .skip-link:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Progress + Nav */
+  .progress { position: fixed; top: 0; left: 0; height: 2.5px; width: 0; background: var(--accent); z-index: 60; transition: width .08s linear; }
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 1060px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--ink); color: var(--bg);
+    display: grid; place-items: center; font-size: 12px; font-weight: 800; letter-spacing: .04em;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    padding: 7px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+    color: var(--muted); transition: color .2s, background .2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--bg-soft); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+    display: grid; place-items: center; transition: border-color .2s, color .2s, transform .15s;
+  }
+  .icon-btn:hover { border-color: var(--line-strong); color: var(--accent); transform: translateY(-1px); }
+  .icon-btn svg { width: 17px; height: 17px; }
+  .theme-icon-moon { display: none; }
+  [data-theme="dark"] .theme-icon-sun { display: none; }
+  [data-theme="dark"] .theme-icon-moon { display: block; }
+
+  /* Layout */
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  main { padding-bottom: 72px; }
+
+  /* Hero */
+  .hero { padding: 68px 0 44px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr); gap: 40px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent-ink);
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 18%, transparent); }
+  h1 {
+    margin: 0; font-size: clamp(2.9rem, 6.4vw, 4.6rem);
+    line-height: 1.02; letter-spacing: -.055em; font-weight: 800;
+  }
+  h1 .last { color: var(--accent); }
+  .hero-role {
+    margin: 18px 0 0; font-size: clamp(1.05rem, 2vw, 1.28rem);
+    color: var(--ink-soft); font-weight: 500; letter-spacing: -.015em;
+  }
+  .hero-lead { margin: 18px 0 0; color: var(--muted); max-width: 62ch; font-size: 15px; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 12px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 12.8px; color: var(--ink-soft); font-weight: 500;
+    box-shadow: var(--shadow-sm); transition: border-color .2s, transform .15s;
+  }
+  .chip svg { width: 14px; height: 14px; color: var(--muted); flex: none; }
+  a.chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  a.chip:hover svg { color: var(--accent); }
+
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+  }
+  .hero-card::after {
+    content: ""; position: absolute; width: 180px; height: 180px; right: -70px; top: -70px;
+    border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .card-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { padding: 13px 14px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .stat-val { font-size: 21px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; color: var(--ink); }
+  .stat-val .accent { color: var(--accent); }
+  .stat-key { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .card-foot {
+    margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .status { color: var(--green); font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+
+  /* Section scaffolding */
+  .section { padding: 46px 0 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+  .section-num { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 700; }
+  h2 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 750; letter-spacing: -.035em; }
+  .section-rule { flex: 1; height: 1px; background: var(--line); }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow-sm);
+  }
+  .summary-text { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.85; }
+  .summary-text strong { color: var(--ink); font-weight: 650; }
+
+  /* Experience */
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .company { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; }
+  .job-title { margin: 6px 0 0; font-size: 1.28rem; font-weight: 750; letter-spacing: -.025em; }
+  .job-date {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    background: var(--bg-soft); border: 1px solid var(--line);
+    padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .job-intro { margin: 14px 0 24px; color: var(--ink-soft); font-size: 14.8px; }
+  .subhead {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .subhead::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .work-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .work-item {
+    position: relative; padding: 18px 20px 18px 22px;
+    background: var(--surface-alt); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .work-item:hover { border-color: var(--line-strong); transform: translateX(3px); box-shadow: var(--shadow-sm); }
+  .work-item::before {
+    content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--accent);
+    opacity: .75;
+  }
+  .work-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
+  .work-desc { margin: 0; font-size: 14.2px; color: var(--ink-soft); line-height: 1.72; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    color: var(--accent-ink); background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    padding: 2px 8px; border-radius: 6px;
+  }
+
+  /* Skills */
+  .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .skill-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 20px 22px; box-shadow: var(--shadow-sm);
+  }
+  .skill-cat { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; margin: 0 0 13px; }
+  .skill-cat svg { width: 16px; height: 16px; color: var(--accent); }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    font-size: 12.5px; font-weight: 500; color: var(--ink-soft);
+    background: var(--bg-soft); border: 1px solid var(--line);
+    padding: 4px 10px; border-radius: 7px;
+  }
+  .pill.mono { font-family: var(--mono); font-size: 11.8px; }
+
+  /* Awards & Education */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .award-card, .edu-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
+  }
+  .badge {
+    align-self: flex-start; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    letter-spacing: .09em; text-transform: uppercase;
+    color: var(--green); background: var(--green-soft); padding: 4px 9px; border-radius: 6px;
+  }
+  .item-title { margin: 2px 0 0; font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
+  .item-desc { margin: 0; font-size: 13.8px; color: var(--ink-soft); line-height: 1.7; }
+  .edu-card .school { font-size: 14px; font-weight: 650; color: var(--ink-soft); }
+  .edu-card .degree { font-size: 15.5px; font-weight: 700; }
+  .edu-year { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; color: var(--muted); font-size: 12.8px; }
+  .footer-inner a { color: var(--accent-ink); font-weight: 600; }
+  .footer-inner a:hover { text-decoration: underline; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px);
+    background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: .01ms !important; }
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 46px 0 26px; gap: 28px; }
+    .hero-card { max-width: 480px; }
+    .nav-links { display: none; }
+    .two-col, .skill-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .container { padding: 0 18px; }
+    .nav { padding: 10px 18px; }
+    .panel { padding: 20px 18px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 2.65rem; }
+  }
+
+  /* Print / Save as PDF */
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface-alt: #fff; --ink: #111; --ink-soft: #222; --muted: #555; --line: #d5d5d5; --accent: #1d43bc; --accent-soft: #eef2ff; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
+    body::before, .progress, .nav-wrap, .toast, .copy-btn { display: none !important; }
+    .hero { padding: 0 0 18px; grid-template-columns: 1fr; gap: 14px; }
+    .hero-card { box-shadow: none; padding: 14px; }
+    .container { max-width: none; padding: 0; }
+    .section { padding-top: 20px; break-inside: avoid; }
+    .panel, .work-item, .skill-card, .award-card, .edu-card { box-shadow: none; break-inside: avoid; }
+    .work-item:hover { transform: none; }
+    a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top"><span class="brand-mark">CL</span><span>CHENG Lang</span></a>
+    <div class="nav-links">
+      <a href="#summary">Summary</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#awards">Awards</a>
+      <a href="#education">Education</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn copy-btn" id="copyEmail" type="button" title="Copy email address" aria-label="Copy email address">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+      <button class="icon-btn" id="printBtn" type="button" title="Print / Save as PDF" aria-label="Print or save as PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="Toggle color theme" aria-label="Toggle color theme">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+  <header class="container hero" id="top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Cloud SDE · MLOps &amp; Recommender Infrastructure</div>
+      <h1>CHENG <span class="last">Lang</span></h1>
+      <p class="hero-role">Huawei · AppGallery Recommender Systems</p>
+      <p class="hero-lead">Building end-to-end recommender infrastructure — from data preparation and feature processing to model serving — at scale for 100M+ daily users.</p>
+      <div class="contact-row">
+        <a class="chip" href="mailto:NICHLORIDE@OUTLOOK.COM">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          NICHLORIDE@OUTLOOK.COM
+        </a>
+        <a class="chip" href="tel:+8618617353937">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +86 186 1735 3937
+        </a>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Hong Kong Permanent Resident
+        </span>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Key impact at a glance">
+      <div class="card-label">Impact at a glance</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-val">100M<span class="accent">+</span></div><div class="stat-key">Daily active users served</div></div>
+        <div class="stat"><div class="stat-val">600<span class="accent">+</span></div><div class="stat-key">Inference microservices</div></div>
+        <div class="stat"><div class="stat-val">2<span class="accent">×</span></div><div class="stat-key">Candidate set, p99 300+ → 150+ ms</div></div>
+        <div class="stat"><div class="stat-val">2.5<span class="accent">+</span></div><div class="stat-key">Years in recommender infra</div></div>
+      </div>
+      <div class="card-foot">
+        <span class="status"><span class="dot"></span>English · Cantonese · Mandarin</span>
+        <span>HK, China</span>
+      </div>
+    </aside>
+  </header>
+
+  <section class="section container" id="summary">
+    <div class="section-head"><span class="section-num">01</span><h2>Summary</h2><span class="section-rule"></span></div>
+    <div class="panel">
+      <p class="summary-text">Huawei SDE/MLOps engineer with <strong>2.5+ years</strong> in large-scale recommender infrastructure. Own end-to-end engineering from data preparation and feature processing to model serving for AppGallery, supporting <strong>100M+ DAU</strong> and <strong>600+ inference microservices</strong>. Experienced in Java/C++, Python, streaming/batch pipelines, production reliability, and inference optimization; fluent in English, Cantonese, and Mandarin.</p>
+    </div>
+  </section>
+
+  <section class="section container" id="experience">
+    <div class="section-head"><span class="section-num">02</span><h2>Experience</h2><span class="section-rule"></span></div>
+    <div class="panel">
+      <div class="job-head">
+        <div>
+          <div class="company">Huawei, Consumer Business Group</div>
+          <h3 class="job-title">Cloud SDE — AppGallery Recommender Systems Team</h3>
+        </div>
+        <span class="job-date">February 2024 – Present</span>
+      </div>
+      <p class="job-intro">Responsible for AppGallery's end-to-end recommender engineering pipeline from data preparation and feature processing to model serving for 100M+ daily users and 600+ inference microservices.</p>
+      <p class="subhead">Key Responsibilities</p>
+      <ul class="work-list">
+        <li class="work-item">
+          <h4 class="work-title">MLOps Platform Development</h4>
+          <p class="work-desc">Routinely reusable operators for online inferencing per demand from the algorithms squad; key features include multi-source recall aggregation, candidate filtering, feature loading, score calibration, and re-ranking.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">MLOps</span><span class="tag">Online Inference</span></div>
+        </li>
+        <li class="work-item">
+          <h4 class="work-title">Reliability &amp; Observability</h4>
+          <p class="work-desc">Owned incident response for latency spikes, CTR/CVR anomalies, and runtime failures. Built automated diagnostics for configuration drift and resource errors, plus an Elasticsearch request-tracing platform that correlated end-to-end logs and cut fault localization from hours to minutes.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Elasticsearch</span></div>
+        </li>
+        <li class="work-item">
+          <h4 class="work-title">Real-Time CTR Calibration</h4>
+          <p class="work-desc">Led a minute-level pipeline across streaming/batch computation, metric storage, and online calibration. Aggregated pCTR and actual CTR by appId to compute PCOC, publishing coefficients through ClickHouse materialized views and Kafka to DCS for real-time pCTR calibrations.</p>
+          <div class="tags"><span class="tag">Flink</span><span class="tag">ClickHouse</span><span class="tag">Kafka</span></div>
+        </li>
+        <li class="work-item">
+          <h4 class="work-title">Configurable Ranking Recall</h4>
+          <p class="work-desc">Designed and built a top-grossing ranking pipeline covering daily revenue ingestion, Hive persistence, hourly SparkSQL scoring over a rolling 72-hour window, index refresh, and online recall.</p>
+          <div class="tags"><span class="tag">Hive</span><span class="tag">SparkSQL</span><span class="tag">Ranking</span></div>
+        </li>
+        <li class="work-item">
+          <h4 class="work-title">Inference Performance Optimization</h4>
+          <p class="work-desc">Cut online CTR/CVR prediction services p99 from 300+ ms to 150+ ms while more than doubling candidate-set size. Designed statistical-model fallback for long-tail apps and adaptive batching that split oversized candidate sets across pods for parallel inference and aggregation.</p>
+          <div class="tags"><span class="tag">p99 300+ → 150+ ms</span><span class="tag">Adaptive Batching</span><span class="tag">Model Serving</span></div>
+        </li>
+        <li class="work-item">
+          <h4 class="work-title">Agentic Coding Adoption</h4>
+          <p class="work-desc">Drove SDD (spec-driven development) adoption and built AI agent skills for internal repositories: repository exploration for topology, entry points, domain models, and data flows; and code review combining coding standards, unit-test chains, and specs, reducing team code DI by 20%.</p>
+          <div class="tags"><span class="tag">SDD</span><span class="tag">AI Agents</span><span class="tag">−20% Code DI</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section container" id="skills">
+    <div class="section-head"><span class="section-num">03</span><h2>Skills</h2><span class="section-rule"></span></div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3 class="skill-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Languages</h3>
+        <div class="pills"><span class="pill mono">Python</span><span class="pill mono">SQL (FlinkSQL / SparkSQL / Hive / Clickhouse)</span><span class="pill mono">Linux Shell</span><span class="pill mono">Java (Core / Concurrency)</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="skill-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Backend &amp; Engineering</h3>
+        <div class="pills"><span class="pill">High-Concurrency Systems</span><span class="pill">Microservices</span><span class="pill">Distributed Caching (Redis)</span><span class="pill">Model Serving</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="skill-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Machine Learning Infra</h3>
+        <div class="pills"><span class="pill">MLOps</span><span class="pill">ETL</span><span class="pill">TensorFlow (Basics)</span><span class="pill mono">Kafka</span><span class="pill mono">Flink</span><span class="pill mono">Spark</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="skill-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools &amp; DevOps</h3>
+        <div class="pills"><span class="pill mono">Codex</span><span class="pill mono">Git</span><span class="pill mono">Linux</span><span class="pill mono">Docker</span><span class="pill mono">Maven</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="awards">
+    <div class="section-head"><span class="section-num">04</span><h2>Awards &amp; Qualifications</h2><span class="section-rule"></span></div>
+    <div class="two-col">
+      <article class="award-card">
+        <span class="badge">Winner · 2021</span>
+        <h3 class="item-title">Jane Street ETC 2021 Hong Kong Event — Winning Team</h3>
+        <p class="item-desc">As a lead programmer, implemented an algorithm in Python which actively seeks ADR arbitrage opportunities across multiple simulated markets, which ultimately ranked 1st in profit in both the main event and the last-hour event.</p>
+      </article>
+      <article class="award-card">
+        <span class="badge">Certification</span>
+        <h3 class="item-title">Huawei Software Trustworthiness Certification</h3>
+        <p class="item-desc">Professional level, Python.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" id="education">
+    <div class="section-head"><span class="section-num">05</span><h2>Education</h2><span class="section-rule"></span></div>
+    <div class="two-col">
+      <article class="edu-card">
+        <span class="edu-year">2023</span>
+        <h3 class="degree">MSc, Computer Science</h3>
+        <div class="school">The University of Hong Kong</div>
+      </article>
+      <article class="edu-card">
+        <span class="edu-year">2021</span>
+        <h3 class="degree">BEng, Computer Science</h3>
+        <div class="school">The University of Hong Kong</div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> CHENG Lang · Built for GitHub Pages</span>
+    <span><a href="mailto:NICHLORIDE@OUTLOOK.COM">NICHLORIDE@OUTLOOK.COM</a> · <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+  }
+
+  // Theme with system preference fallback
+  var saved = null;
+  try { saved = localStorage.getItem('cl-theme'); } catch (e) {}
+  var initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('cl-theme', next); } catch (e) {}
+  });
+
+  // Copy email
+  document.getElementById('copyEmail').addEventListener('click', function () {
+    var email = 'NICHLORIDE@OUTLOOK.COM';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () { showToast('Email copied'); }, function () { showToast(email); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Email copied'); } catch (e) { showToast(email); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll progress
+  var progress = document.getElementById('progress');
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Active nav link
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onNavScroll() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onNavScroll, { passive: true });
+  onNavScroll();
+
+})();
+</script>
+</body>
+</html>
